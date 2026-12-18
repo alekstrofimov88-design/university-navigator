@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Вектор ★ Навигатор по вузам</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span>вектор<span class="brand-dot">.</span></a>
+      <nav aria-label="Основное меню">
+        <a href="#pick">Подбор</a>
+        <a href="#catalog">Каталог</a>
+      </nav>
+      <button class="button button-outline saved-toggle" data-action="show-saved"><span aria-hidden="true">♡</span> Избранное <span data-saved-count>0</span></button>
+    </div>
+  </header>
+  <main class="shell" id="home">
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> НАВИГАТОР ДЛЯ АБИТУРИЕНТОВ</p>
+        <h1 id="main-title">Твоё будущее<br>имеет <em>адрес<span>.</span></em></h1>
+        <p class="hero-text">Найди университет после школы. Подбери программы в России и за рубежом под свои интересы, язык и бюджет.</p>
+        <div class="hero-actions">
+          <a class="button button-white" href="#pick">Подобрать программы <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#catalog">Смотреть вузы <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-stats"><span><strong data-universities-count></strong> вуза</span><span><strong data-regions-count></strong> стран</span><span><strong data-tracks-count></strong> направлений</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="planet"><span>✦</span></div>
+        <div class="art-point point-one"></div><div class="art-point point-two"></div><div class="art-point point-three"></div>
+        <div class="art-star">✧</div><div class="art-caption caption-one">● &nbsp; МОСКВА</div><div class="art-caption caption-two">● &nbsp; СЕУЛ</div>
+      </div>
+    </section>
+
+    <section class="picker" id="pick" aria-labelledby="picker-title">
+      <div class="section-header">
+        <div><h2 id="picker-title">Подбери программу</h2><p>Заполни только те поля, которые для тебя важны.</p></div>
+        <button class="button button-outline" id="example" type="button">✦ Заполнить пример</button>
+      </div>
+      <form id="filters">
+        <div class="fields">
+          <label>Направление<select name="track"><option value="">Любое направление</option></select></label>
+          <label>Где учиться<select name="region"><option value="">Все страны</option><option value="abroad">За рубежом</option></select></label>
+          <label>Язык обучения<select name="language"><option value="">Любой язык</option></select></label>
+          <label>Бюджет на обучение<select name="budget">
+            <option value="">Любой бюджет</option><option value="350000">До 350 000 ₽ в год</option>
+            <option value="650000">До 650 000 ₽ в год</option><option value="1000000">До 1 000 000 ₽ в год</option>
+            <option value="1500000">До 1 500 000 ₽ в год</option>
+          </select></label>
+          <label>Средний балл из 5<input name="grade" type="number" placeholder="Например, 4,3" min="2" max="5" step="0.01" inputmode="decimal"></label>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Показать программы <span aria-hidden="true">→</span></button><button type="reset" class="button button-quiet">Сбросить</button></div>
+      </form>
+    </section>
+
+    <section class="listing" id="catalog" aria-labelledby="results-title">
+      <div class="section-header">
+        <div><h2 id="results-title" tabindex="-1">Каталог вузов</h2><p id="results-summary" aria-live="polite"></p></div>
+        <button id="back-catalog" class="button button-outline" type="button" hidden>← Весь каталог</button>
+      </div>
+      <div class="listing-controls" id="catalog-controls">
+        <label class="sr-only" for="search">Поиск по вузу и городу</label>
+        <input id="search" type="search" placeholder="Найти вуз или город">
+        <div id="country-chips" class="chips" aria-label="Фильтр по стране"></div>
+      </div>
+      <div class="demo-note" id="demo-note" hidden><span aria-hidden="true">ⓘ</span> Программы, цены, дедлайны и баллы в подборе условные и используются для демонстрации.</div>
+      <div id="cards" class="cards"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+  </main>
+  <footer class="shell site-footer">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✦</span>вектор<span class="brand-dot">.</span></a>
+    <span>Демонстрационный проект для абитуриентов</span>
+    <button class="button button-quiet" data-action="show-sources">Источники каталога ↗</button>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-frame">
+      <button class="icon-button dialog-close" data-action="close" type="button" aria-label="Закрыть">×</button>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
